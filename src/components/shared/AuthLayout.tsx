@@ -1,7 +1,10 @@
 import { ReactNode } from "react";
+import logo from "../../assets/logo.png";
 
 export const Logo = () => (
-    <div className="mx-auto w-16 h-16 rounded-2xl bg-white shadow flex items-center justify-center text-navy font-bold text-xl">S</div>
+    <div className="mx-auto w-16 h-16 rounded-2xl bg-white shadow flex items-center justify-center p-2">
+        <img src={logo} alt="SAKANAK logo" className="w-full h-full object-contain" />
+    </div>
 );
 
 export function AuthLayout({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {

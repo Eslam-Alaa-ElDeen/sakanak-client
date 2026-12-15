@@ -1,39 +1,22 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { Send, Trash2 } from "lucide-react";
+import { Send, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "../../../components/ui";
-import { AssistantSearchInput } from "../../../types";
 import { useAssistant } from "../hooks/useAssistant";
-import { AssistantFilters, AssistantFilterState, EMPTY_FILTERS } from "./AssistantFilters";
 import { AssistantTurn } from "./AssistantTurn";
-
-const SUGGESTIONS = [
-    "عايز سرير متاح للطلاب الذكور قريب من جامعة دمنهور",
-    "شقة رخيصة فيها واي فاي ومكيف",
-    "Cheap shared room near campus",
-    "ازاي بدفع الإيجار؟",
-];
 
 export function AssistantPanel() {
     const { turns, ask, busy, clear } = useAssistant();
     const [text, setText] = useState("");
-    const [filters, setFilters] = useState<AssistantFilterState>(EMPTY_FILTERS);
     const bottom = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         bottom.current?.scrollIntoView({ behavior: "smooth" });
     }, [turns]);
 
-    // only the filters that the student selected are sent
     const send = (query: string) => {
         const clean = query.trim();
         if (clean.length < 2 || busy) return;
-        const input: AssistantSearchInput = { query: clean };
-        if (filters.type) input.type = filters.type;
-        if (filters.university) input.university = filters.university;
-        if (filters.maxPrice !== "") input.maxPrice = filters.maxPrice;
-        if (filters.genderPolicy) input.genderPolicy = filters.genderPolicy;
-        if (filters.availableOnly) input.availableOnly = true;
-        void ask(input);
+        void ask({ query: clean });
         setText("");
     };
 
@@ -43,27 +26,22 @@ export function AssistantPanel() {
     };
 
     return (
-        <div className="space-y-4">
-            <div className="card space-y-3">
-                <p className="text-sm text-slate-600">Describe the place you want (Arabic or English). The assistant searches the listings and shows the closest matches.</p>
-                <AssistantFilters value={filters} onChange={setFilters} />
-            </div>
-
-            {!turns.length && (
-                <div className="flex gap-2 flex-wrap">
-                    {SUGGESTIONS.map((s) => <button key={s} onClick={() => send(s)} className="bg-lb text-navy text-sm rounded-full px-3 py-2" dir="auto">{s}</button>)}
-                </div>
-            )}
-
-            <div className="space-y-6">
+        <div className="flex flex-col min-h-[calc(100vh-11rem)] justify-between gap-4">
+            <div className="space-y-6 flex-1">
+                {!turns.length && (
+                    <div className="bg-white rounded-2xl px-4 py-3 shadow-sm w-fit max-w-[85%] flex items-start gap-2 text-sm text-slate-700">
+                        <Sparkles size={16} className="text-teal shrink-0 mt-0.5" />
+                        <span>Hi! Ask me in Arabic or English about apartments, beds, prices, or housing rules.</span>
+                    </div>
+                )}
                 {turns.map((turn) => <AssistantTurn key={turn.id} turn={turn} />)}
                 <div ref={bottom} />
             </div>
 
-            <form onSubmit={submit} className="flex gap-2 sticky bottom-20 md:bottom-4">
+            <form onSubmit={submit} className="flex gap-2 sticky bottom-20 md:bottom-4 bg-bg pt-2">
                 {turns.length > 0 && <Button type="button" variant="secondary" onClick={clear} aria-label="Clear"><Trash2 size={18} /></Button>}
-                <input className="inp" dir="auto" placeholder="مثال: سرير قريب من الجامعة بأقل من 2000" value={text} maxLength={300} onChange={(e) => setText(e.target.value)} />
-                <Button type="submit" disabled={busy || text.trim().length < 2} aria-label="Search"><Send size={18} /></Button>
+                <input className="inp" dir="auto" placeholder="Type a message..." value={text} maxLength={300} onChange={(e) => setText(e.target.value)} />
+                <Button type="submit" disabled={busy || text.trim().length < 2} aria-label="Send"><Send size={18} /></Button>
             </form>
         </div>
     );
