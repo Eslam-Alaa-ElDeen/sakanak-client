@@ -1,7 +1,7 @@
 import { OccupancyRoom } from "../../../types";
 import { BedRow } from "./BedRow";
 
-interface Props { room: OccupancyRoom; propertyId: string; propertyTitle: string; onChanged: () => void; onReviewTenant: (studentId: string) => void }
+interface Props { room: OccupancyRoom; onChanged: () => void }
 
 export function RoomBeds({ room, ...rest }: Props) {
     return (

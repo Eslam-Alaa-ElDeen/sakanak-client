@@ -6,9 +6,9 @@ import { useMutation } from "../../../hooks/useMutation";
 import { BED_LABEL } from "../../../utils/occupancy";
 import { formatDate, money } from "../../../utils/format";
 
-interface Props { bed: OccupancyBed; propertyId: string; propertyTitle: string; onChanged: () => void; onReviewTenant: (studentId: string) => void }
+interface Props { bed: OccupancyBed; onChanged: () => void }
 
-export function BedRow({ bed, propertyId, propertyTitle, onChanged, onReviewTenant }: Props) {
+export function BedRow({ bed, onChanged }: Props) {
     const moveIn = useMutation(occupancyEndpoints.moveIn, "Move-in confirmed");
     const moveOut = useMutation(occupancyEndpoints.moveOut, "Move-out confirmed");
 
@@ -16,7 +16,6 @@ export function BedRow({ bed, propertyId, propertyTitle, onChanged, onReviewTena
     const confirmOut = async () => {
         if (await moveOut.run(bed._id)) {
             onChanged();
-            if (bed.tenant) onReviewTenant(bed.tenant._id);
         }
     };
 

@@ -9,7 +9,6 @@ import { BedPicker } from "./BedPicker";
 import { BookingRequestForm } from "./BookingRequestForm";
 import { OwnerContactCard } from "./OwnerContactCard";
 import { useFavoriteToggle } from "../hooks/useFavoriteToggle";
-import { ReviewsSection } from "../../reviews/components/ReviewsSection";
 
 function SaveToggle({ id, initial }: { id: string; initial: boolean }) {
     const { isFavorite, toggle, busy } = useFavoriteToggle(id, initial);
@@ -34,7 +33,6 @@ export function PropertyDetailsView({ propertyId }: { propertyId: string }) {
             <BedPicker rooms={data.rooms} value={bedId} onChange={setBedId} />
             <OwnerContactCard property={data} />
             <BookingRequestForm bedId={bedId} onSent={reload} />
-            <ReviewsSection propertyId={data._id} mode="student" />
         </div>
     );
 }

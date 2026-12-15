@@ -5,6 +5,5 @@ export * from "./property";
 export * from "./booking";
 export * from "./occupancy";
 export * from "./notification";
-export * from "./review";
 export * from "./community";
 export * from "./assistant";

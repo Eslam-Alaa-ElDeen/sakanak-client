@@ -35,7 +35,7 @@ export function ProfileActions() {
                 </>
             )}
             {canSwitch && (
-                <Button className="w-full justify-start bg-mint !text-dark" loading={swap.loading} onClick={doSwitch}>
+                <Button className="w-full justify-start font-bold" loading={swap.loading} onClick={doSwitch}>
                     {t("Switch Role")} → {user.role === "student" ? "Owner" : "Student"}
                 </Button>
             )}

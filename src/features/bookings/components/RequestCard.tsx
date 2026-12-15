@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { BadgeCheck } from "lucide-react";
 import { OwnerRequest } from "../../../types";
 import { Avatar, Button, Pill } from "../../../components/ui";
-import { TenantScoreCard } from "../../reviews/components/TenantScoreCard";
 import { bookingEndpoints } from "../../../services/endpoints";
 import { useMutation } from "../../../hooks/useMutation";
 import { BOOKING_LABEL } from "../../../utils/occupancy";
@@ -13,7 +12,6 @@ import { RejectModal } from "./RejectModal";
 
 export function RequestCard({ request: r, onChanged }: { request: OwnerRequest; onChanged: () => void }) {
     const [rejecting, setRejecting] = useState(false);
-    const [showScore, setShowScore] = useState(false);
     const approve = useMutation(bookingEndpoints.approve, "Request approved");
     const reject = useMutation(bookingEndpoints.reject, "Request rejected");
 
@@ -42,13 +40,6 @@ export function RequestCard({ request: r, onChanged }: { request: OwnerRequest; 
                 Move-in {formatDate(r.moveInDate)} • {r.durationMonths} months • #{r.code}
             </div>
             {r.rejectReason && <p className="text-sm text-red-700">Reason: {r.rejectReason}</p>}
-
-            {r.student && (
-                <>
-                    <button className="text-sm text-navy underline" onClick={() => setShowScore(!showScore)}>{showScore ? "Hide tenant score" : "View tenant score"}</button>
-                    {showScore && <TenantScoreCard studentId={r.student._id} compact />}
-                </>
-            )}
 
             {r.status === "pending" && (
                 <div className="flex gap-2">
