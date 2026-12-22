@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { AuthImage } from "../../../components/shared/AuthImage";
+import { fallbackPropertyPhoto } from "../../../utils/images";
 
-export function PropertyGallery({ photos, title }: { photos: string[]; title: string }) {
+export function PropertyGallery({ photos, title, seed }: { photos: string[]; title: string; seed?: string }) {
     const [index, setIndex] = useState(0);
-    if (!photos.length) return <div className="w-full h-64 rounded-2xl bg-sel flex items-center justify-center text-slate-500">No photos yet</div>;
+    if (!photos.length) {
+        return <img src={fallbackPropertyPhoto(seed ?? title)} alt={title} className="w-full h-64 md:h-80 object-cover rounded-2xl" />;
+    }
     return (
         <div className="space-y-2">
             <AuthImage imageKey={photos[index]} alt={title} className="w-full h-64 md:h-80 object-cover rounded-2xl" />

@@ -24,7 +24,7 @@ export function OwnerPropertyCard({ property: p, onChanged }: { property: Proper
 
     return (
         <div className="card p-0 overflow-hidden">
-            <PropertyCover photo={p.cover} alt={p.title} className="h-40 w-full object-cover" />
+            <PropertyCover photo={p.cover} alt={p.title} seed={p._id} className="h-40 w-full object-cover" />
             <div className="p-4 space-y-2">
                 <div className="flex justify-between gap-2">
                     <b className="truncate">{p.title}</b>

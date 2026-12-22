@@ -1,6 +1,9 @@
 import { AuthImage } from "./AuthImage";
+import { fallbackPropertyPhoto } from "../../utils/images";
 
-export function PropertyCover({ photo, alt, className = "h-44 w-full object-cover" }: { photo: string | null | undefined; alt: string; className?: string }) {
-    if (!photo) return <div className={`bg-sel flex items-center justify-center text-slate-500 text-sm ${className}`}>No photo</div>;
+interface Props { photo: string | null | undefined; alt: string; seed?: string; className?: string }
+
+export function PropertyCover({ photo, alt, seed, className = "h-44 w-full object-cover" }: Props) {
+    if (!photo) return <img src={fallbackPropertyPhoto(seed ?? alt)} alt={alt} className={className} />;
     return <AuthImage imageKey={photo} alt={alt} className={className} />;
 }

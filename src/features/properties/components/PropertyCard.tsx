@@ -13,7 +13,7 @@ export function PropertyCard({ property: p, to, showFavorite = true, onFavoriteC
     return (
         <div className="card p-0 overflow-hidden">
             <div className="relative">
-                <PropertyCover photo={p.cover} alt={p.title} />
+                <PropertyCover photo={p.cover} alt={p.title} seed={p._id} />
                 {showFavorite && <FavoriteButton propertyId={p._id} initial={p.isFavorite} onChange={(v) => onFavoriteChange?.(p._id, v)} />}
                 <div className="absolute top-3 start-3 flex gap-1">
                     {p.isVerified && <span className="text-xs bg-mint text-teal px-2 py-1 rounded-full">Verified</span>}

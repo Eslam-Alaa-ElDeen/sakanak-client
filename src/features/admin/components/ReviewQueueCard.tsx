@@ -23,7 +23,7 @@ export function ReviewQueueCard({ item, onDone }: { item: ReviewQueueItem; onDon
     return (
         <div className="card space-y-3">
             <div className="flex gap-3">
-                <PropertyCover photo={item.photos[0]} alt={item.title} className="w-28 h-24 object-cover rounded-xl" />
+                <PropertyCover photo={item.photos[0]} alt={item.title} seed={item._id} className="w-28 h-24 object-cover rounded-xl" />
                 <div className="min-w-0 space-y-1">
                     <b className="block truncate">{item.title}</b>
                     <div className="text-sm text-slate-500">{humanize(item.type)} • {money(item.price)} • {item.bedsTotal} beds • {item.photos.length} photos</div>

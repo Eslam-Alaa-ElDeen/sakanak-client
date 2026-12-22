@@ -30,7 +30,7 @@ export function BookingCard({ booking: b, onChanged }: { booking: StudentBooking
                 <span className="text-sm text-slate-500">#{b.code}</span>
             </div>
             <div className="flex gap-3">
-                <PropertyCover photo={b.property?.cover} alt={b.property?.title ?? "Property"} className="w-24 h-20 object-cover rounded-xl" />
+                <PropertyCover photo={b.property?.cover} alt={b.property?.title ?? "Property"} seed={b.property?._id ?? b._id} className="w-24 h-20 object-cover rounded-xl" />
                 <div className="min-w-0">
                     <b className="block truncate">{b.property?.title ?? "Removed property"}</b>
                     <div className="text-sm text-slate-500">

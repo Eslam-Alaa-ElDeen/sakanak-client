@@ -27,7 +27,7 @@ export function PropertyDetailsView({ propertyId }: { propertyId: string }) {
 
     return (
         <div className="space-y-4 pb-6">
-            <PropertyGallery photos={data.photos} title={data.title} />
+            <PropertyGallery photos={data.photos} title={data.title} seed={data._id} />
             <div className="flex justify-end"><SaveToggle id={data._id} initial={data.isFavorite} /></div>
             <PropertyInfo property={data} />
             <BedPicker rooms={data.rooms} value={bedId} onChange={setBedId} />
